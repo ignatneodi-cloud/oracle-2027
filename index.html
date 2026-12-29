@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Оракул 2027</title>
+  <script>
+    (function(){
+      var s = document.createElement('script');
+      s.src = 'https://telegram.org';
+      s.onload = function(){ if(window.Telegram && window.Telegram.WebApp){ window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); } };
+      document.head.appendChild(s);
+    })();
+  </script>
+  <style>
+    :root { --bg: linear-gradient(135deg, #120428, #2a0845, #090114); --card: rgba(255,255,255,0.08); --border: rgba(255,255,255,0.16); --text: #ffffff; --sub: rgba(255,255,255,0.72); --acc: #b86bff; --glow: rgba(184,107,255,0.45); --btxt: #0f031c; }
+    body.m { --bg: linear-gradient(135deg, #ffecd2, #fcb69f, #ff9a9e); --card: rgba(255,255,255,0.65); --border: rgba(255,255,255,0.85); --text: #2d1b2e; --sub: rgba(45,27,46,0.75); --acc: #ff5e62; --glow: rgba(255,94,98,0.35); --btxt: #ffffff; }
+    body.d { --bg: linear-gradient(135deg, #a1c4fd, #c2e9fb, #e0c3fc); --card: rgba(255,255,255,0.7); --border: rgba(255,255,255,0.9); --text: #16213e; --sub: rgba(22,33,62,0.75); --acc: #4a6cf7; --glow: rgba(74,108,247,0.35); --btxt: #ffffff; }
+    body.e { --bg: linear-gradient(135deg, #2b1055, #7597de); --card: rgba(18,12,41,0.45); --border: rgba(255,255,255,0.2); --text: #ffffff; --sub: rgba(255,255,255,0.78); --acc: #ff9a76; --glow: rgba(255,154,118,0.4); --btxt: #1b0b38; }
+    body.n { --bg: linear-gradient(135deg, #090114, #1f0638, #0d021c); --card: rgba(255,255,255,0.06); --border: rgba(196,130,255,0.25); --text: #f5ebff; --sub: rgba(245,235,255,0.68); --acc: #c77dff; --glow: rgba(199,125,255,0.5); --btxt: #090114; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { min-height: 100vh; background: var(--bg); color: var(--text); display: flex; flex-direction: column; justify-content: space-between; padding: 20px 18px 28px; transition: background 0.8s ease, color 0.5s ease; }
+    .top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--sub); }
+    .badge { background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; backdrop-filter: blur(12px); font-weight: 600; }
+    .main { display: flex; flex-direction: column; align-items: center; text-align: center; margin: auto 0; gap: 20px; }
+    .orb-wrap { width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .orb { width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, var(--acc)); box-shadow: 0 0 35px var(--glow), inset 0 0 18px rgba(255,255,255,0.6); animation: fl 4s ease-in-out infinite; }
+    .orb.shake { animation: pl 0.45s ease; }
+    @keyframes fl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes pl { 0% { transform: scale(1); } 40% { transform: scale(0.84); } 75% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    h1 { font-size: 24px; font-weight: 800; }
+    .sub { font-size: 14px; color: var(--sub); max-width: 310px; line-height: 1.4; }
+    .card { width: 100%; max-width: 380px; min-height: 155px; background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 24px 20px; backdrop-filter: blur(16px); display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 14px 35px rgba(0,0,0,0.15); }
+    .ptext { font-size: 18px; font-weight: 600; line-height: 1.45; transition: opacity 0.25s ease; }
+    .ptag { margin-top: 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--acc); font-weight: 700; }
+    .acts { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 10px; }
+    button { width: 100%; padding: 16px; border-radius: 16px; border: none; font-size: 16px; font-weight: 700; cursor: pointer; transition: transform 0.15s ease; }
+    button:active { transform: scale(0.97); }
+    .btn1 { background: var(--acc); color: var(--btxt); box-shadow: 0 8px 24px var(--glow); }
+    .btn2 { background: var(--card); color: var(--text); border: 1px solid var(--border); backdrop-filter: blur(10px); }
+    .foot { text-align: center; font-size: 11px; color: var(--sub); opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <div class="top"><span class="badge" id="bdg">🌌 Ночной эфир</span><span id="clk">00:00</span></div>
+  <div class="main">
+    <div class="orb-wrap" onclick="gen()"><div class="orb" id="orb"></div></div>
+    <div><h1>Абсурдный Оракул 2027</h1><p class="sub">Никаких скучных гороскопов — только случайный сигнал Вселенной под твоё текущее время</p></div>
+    <div class="card">
+      <div class="ptext" id="pt">Нажми на шар или кнопку ниже, чтобы поймать свой сигнал на 2027 год</div>
+      <div class="ptag" id="tg">• Готов к запуску •</div>
+    </div>
+  </div>
+  <div class="acts">
+    <button class="btn1" onclick="gen()">✨ Поймать предсказание</button>
+    <button class="btn2" id="sb" style="display:none" onclick="shr()">📤 Переслать другу в чат</button>
+  </div>
+  <div class="foot">100% развлекательный генератор случайных идей • Без рекламы</div>
+  <script>
+    var list = [
+      { t: "В 2027 году ты случайно скажешь фразу из двух слов, после которой самый серьёзный человек в комнате засмеётся первым.", g: "Эффект бабочки" },
+      { t: "Твоя следующая гениальная идея придёт ровно в ту секунду, когда ты забудешь, зачем зашёл на кухню.", g: "Внезапный инсайт" },
+      { t: "В ближайший месяц тебя ждёт встреча с человеком, с которым вы поймаете общий вайб вообще без лишних объяснений.", g: "Синхронизация" },
+      { t: "Вселенная одобряет твой план сделать всё по кайфу, даже если со стороны он выглядит как чистая импровизация.", g: "Режим Трикстера" },
+      { t: "В 2027 году случайный трек в наушниках совпадёт с твоими шагами так идеально, что ты почувствуешь себя главным героем фильма.", g: "Кино-момент" },
+      { t: "Скоро ты найдёшь в кармане или старой переписке вещь, которая поднимет настроение лучше любого мотивационного ролика.", g: "Приятный артефакт" },
+      { t: "Твой уровень харизмы в новом году позволит выигрывать споры просто выразительным взглядом и спокойной паузой.", g: "Суперсила 2027" },
+      { t: "Неожиданный поворот на этой неделе докажет, что самая крутая движуха начинается тогда, когда никто ничего не планировал.", g: "Спонтанность" },
+      { t: "В этом году ты поймёшь, что даже самая тихая пауза — это просто разгон перед твоим самым громким выходом.", g: "Тайминг" },
+      { t: "Завтра или послезавтра кто-то вспомнит о тебе с улыбкой просто потому, что ты когда-то вовремя разрядил обстановку.", g: "Тёплый след" },
+      { t: "Твой внутренний компас настроен верно: там, где кажется, что всё стоит на месте, уже готовится отличный сюрприз.", g: "Скрытый уровень" },
+      { t: "В 2027 году твоё умение ломать четвёртую стену принесёт тебе союзников там, где ты их совсем не ждал.", g: "Свой человек" }
+    ];
+    var cur = "";
+    function upd() {
+      var n = new Date(), h = n.getHours(), m = String(n.getMinutes()).padStart(2, '0');
+      document.getElementById('clk').textContent = String(h).padStart(2, '0') + ':' + m;
+      var b = document.body, d = document.getElementById('bdg');
+      b.className = '';
+      if (h >= 5 && h < 11) { b.classList.add('m'); d.textContent = '🌅 Утренний вайб'; }
+      else if (h >= 11 && h < 17) { b.classList.add('d'); d.textContent = '☀️ Дневной поток'; }
+      else if (h >= 17 && h < 23) { b.classList.add('e'); d.textContent = '🌆 Вечерний закат'; }
+      else { b.classList.add('n'); d.textContent = '🌌 Ночной эфир'; }
+    }
+    function gen() {
+      var o = document.getElementById('orb'), p = document.getElementById('pt'), g = document.getElementById('tg'), s = document.getElementById('sb');
+      o.classList.remove('shake'); void o.offsetWidth; o.classList.add('shake');
+      var w = window.Telegram && window.Telegram.WebApp;
+      if (w && w.HapticFeedback) w.HapticFeedback.impactOccurred('medium');
+      p.style.opacity = '0';
+      setTimeout(function() {
+        var r = list[Math.floor(Math.random() * list.length)];
+        cur = r.t; p.textContent = r.t; g.textContent = '• ' + r.g + ' •';
+        p.style.opacity = '1'; s.style.display = 'block';
+      }, 200);
+    }
+    function shr() {
+      if (!cur) return;
+      var txt = '🔮 Моё предсказание на 2027 от Абсурдного Оракула:\n\n«' + cur + '»\n\nПоймай свой сигнал 👇';
+      
+      var u = 'https://t.me'+ encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent(txt);
+      var w = window.Telegram && window.Telegram.WebApp;
+      if (w && w.openTelegramLink) w.openTelegramLink(u); else window.open(u, '_blank');
+    }
+    upd(); setInterval(upd, 30000);
+  </script>
+</body>
+</html>
